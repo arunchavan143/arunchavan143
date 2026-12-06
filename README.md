@@ -10,7 +10,7 @@ I’m **Arun**, a cybersecurity graduate based in Pune. I test how web applicati
 
 ## CTF field notes
 
-**[My TryHackMe profile ↗](https://tryhackme.com/p/arunchavan077)** · Recorded milestone: 24 rooms, Level 6, top 15%.
+I’m ranked **Top 9%** on [TryHackMe](https://tryhackme.com/p/arunchavan077).
 
 **Linux and network enumeration**  
 Across my lab sessions, I encountered a filtered SSH port, a working web service, and an FTP session that connected but stalled when listing files. The interesting part was separating three observations that initially looked like one connectivity issue.
@@ -53,13 +53,12 @@ A dashboard for reviewing discovered hosts and services. The backend saves obser
 I document which identity made a request, what its policy allowed, and what the service returned. Start with the [IAM practical](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) or explore the [EC2 and JMESPath examples](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/04-ec2-enumeration-part-1.md).
 
 <details>
-<summary><strong>More builds · AI security, VAPT workflows, and apps</strong></summary>
+<summary><strong>More security projects</strong></summary>
 
 - **NeuralBreak** — LLM security evaluation with Python, Streamlit, Garak, and Ollama.
 - **VAPT Workbench** — Scope, finding triage, CVSS scoring, reporting, and retest tracking.
 - **Cloud Recon Extension** — A browser extension for identifying cloud storage references during page review.
 - **VAPT Command Center** — A testing reference organized by assessment phase.
-- [Cyber Career Agent](https://github.com/arunchavan143/ai-agent) · [Personal Ops Dashboard](https://github.com/arunchavan143/astro_note_tool) · [Teaching Portal](https://github.com/arunchavan143/teaching-portal)
 
 </details>
 
