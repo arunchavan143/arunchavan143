@@ -1,90 +1,75 @@
 [![Arun Chavan — Penetration testing and security operations, Pune, India](./assets/arun-security-header.svg)](https://arunchavan-portfolio.netlify.app/)
 
-**[View my portfolio ↗](https://arunchavan-portfolio.netlify.app/)**　·　[LinkedIn](https://www.linkedin.com/in/arun-chavan-4a3356362/)　·　[TryHackMe](https://tryhackme.com/p/arunchavan077)　·　[Email](mailto:arun.chavan0777@gmail.com)　·　[All repositories](https://github.com/arunchavan143?tab=repositories)
+<p align="center"><strong><a href="https://arunchavan-portfolio.netlify.app/">Portfolio ↗</a>　 ·　 <a href="https://tryhackme.com/p/arunchavan077">TryHackMe</a>　 ·　 <a href="https://www.linkedin.com/in/arun-chavan-4a3356362/">LinkedIn</a>　 ·　 <a href="mailto:arun.chavan0777@gmail.com">Email</a></strong></p>
 
-I’m **Arun**, a cybersecurity graduate based in Pune. I test how web applications and APIs handle identity, permissions, and business rules. On the SOC side, I investigate Windows telemetry and build tools that show analysts the evidence behind a suspicious URL or indicator.
+I’m a cybersecurity graduate in Pune. I test web and API access controls, investigate suspicious infrastructure, and build tools for the parts of an investigation I want to be able to explain afterward.
 
-**Open to** junior penetration tester, VAPT analyst, and SOC L1 roles or internships · Pune, Hyderabad, Bengaluru, or remote.
+**Open to junior penetration testing, VAPT, and SOC L1 roles or internships** in Pune, Hyderabad, Bengaluru, or remotely.
 
-[CTF field notes](#ctf-field-notes)　/　[Penetration testing](#penetration-testing)　/　[Projects](#projects)　/　[SOC lab](#soc-lab)　/　[Background](#background)
+## OSINT investigation desk
 
-## CTF field notes
+**Where does a suspicious link actually lead?** A URL can tell a different story at each hop. I start with the submitted address, follow the redirect chain, and record which hostname serves the landing page. Then I compare DNS observations and public reputation reports for the relevant hosts.
 
-I’m ranked **Top 9%** on [TryHackMe](https://tryhackme.com/p/arunchavan077).
+| Evidence | How I read it |
+| :--- | :--- |
+| **Redirect chain** | I keep the submitted URL and final destination separate so a report about one domain doesn’t get attributed to another. |
+| **IP and domain intelligence** | I compare VirusTotal, AbuseIPDB, OTX, and URLScan observations, checking the indicator type and date. Multiple domains can share one IP. |
+| **Investigation notes** | I distinguish what I observed from what a feed reported. If a lookup failed, I record the gap so someone else can judge the conclusion. |
 
-**Linux and network enumeration**  
-Across my lab sessions, I encountered a filtered SSH port, a working web service, and an FTP session that connected but stalled when listing files. The interesting part was separating three observations that initially looked like one connectivity issue.
+## Selected projects
 
-| What I saw | What I took away |
+<table>
+<tr>
+<td width="50%" valign="top"><h3><a href="https://github.com/arunchavan143/phishshield">PhishShield ↗</a></h3><p>Inspect a suspicious URL hop by hop. See the DNS evidence, reputation results, and individual signals behind its risk score.</p><p><code>Python</code> <code>Streamlit</code> <code>NetworkX</code></p></td>
+<td width="50%" valign="top"><h3><a href="https://github.com/arunchavan143/ThreatIntelWorkbench">ThreatIntelWorkbench ↗</a></h3><p>Investigate an IP, domain, or file hash across public intelligence feeds and review related MITRE ATT&amp;CK techniques.</p><p><code>Node.js</code> <code>PostgreSQL</code> <code>Docker</code></p></td>
+</tr>
+<tr>
+<td valign="top"><h3><a href="https://github.com/arunchavan143/AIRecon">AIRecon ↗</a></h3><p>A work-in-progress asset inventory. I store discovered hosts and services so I can revisit the observations after a run.</p><p><code>FastAPI</code> <code>React</code> <code>PostgreSQL</code></p></td>
+<td valign="top"><h3><a href="https://github.com/arunchavan143/cloud-pentesting-journey">Cloud Pentesting Journey ↗</a></h3><p>My AWS lab notebook. Follow an IAM role assumption or see how I use JMESPath to pull useful fields from EC2 responses.</p><p><code>AWS CLI</code> <code>IAM</code> <code>JMESPath</code></p></td>
+</tr>
+</table>
+
+[Browse all repositories ↗](https://github.com/arunchavan143?tab=repositories)
+
+## Field notebook
+
+**CTFs · [Top 9% on TryHackMe ↗](https://tryhackme.com/p/arunchavan077)**  
+In one Linux lab, port 22 timed out, but OpenSSH was listening on 2222. In another session, FTP accepted my login and stalled on the directory listing. The second case sent me back to the distinction between FTP’s control and data connections.
+
+**SOC · Windows logon investigation**  
+I collected Windows Security events in Wazuh and grouped failed logons (event 4625) by source address. In Splunk, I work with Sysmon process, DNS, and network events to trace what a process did after it started.
+
+<details>
+<summary><strong>Penetration testing labs and tools</strong> · Web, API, network, Android, AWS</summary>
+
+| Surface | What I work on |
 | --- | --- |
-| SSH on port 22 timed out. I later identified OpenSSH on port 2222. | A timeout describes one port from one vantage point. It leaves the rest of the host an open question. |
-| FTP accepted an anonymous login, then the directory listing hung. | Login and file listing use separate connections. A successful control connection tells me only part of the story. |
+| Web | Login and reset flows, session handling, injection, file handling, and business logic with Burp Suite, [DVWA](https://github.com/digininja/DVWA), and [Juice Shop](https://owasp.org/www-project-juice-shop/). |
+| API | Object- and function-level authorization, JWT, OAuth, mass assignment, and rate limits with Postman and [crAPI](https://owasp.org/www-project-crapi/). |
+| Network | Service identification and connection troubleshooting with Nmap and Wireshark in my Kali and VMware lab. |
+| Android | InsecureShop manifest permissions, exported components, WebView certificate handling, and emulator traffic using JADX, APKTool, MobSF, ADB, and Burp. |
+| AWS | IAM permissions, VPC boundaries, S3 access, and EBS snapshot sharing. Read my [IAM practical](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) and [EC2 notes](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/04-ec2-enumeration-part-1.md). |
 
-**Where I practice** · [TryHackMe CTFs](https://tryhackme.com/) · [Hack The Box](https://www.hackthebox.com/) · [PortSwigger Web Security Academy](https://portswigger.net/web-security) · [Pwned Labs](https://pwnedlabs.io/)
-
-## Penetration testing
-
-My web and API internship at **ASDN Cybernetics** involved manual testing for access-control failures, authentication flaws, injection, and misconfiguration. In my own assessments, I record the intended behavior, what I observed, the impact, and how to verify a fix.
-
-| Surface | What I investigate | Tools and labs |
-| --- | --- | --- |
-| **Web applications** | Login and reset flows, sessions, access control, XSS, SQL injection, SSRF, file handling, and business logic | Burp Suite · [DVWA](https://github.com/digininja/DVWA) · [Juice Shop](https://owasp.org/www-project-juice-shop/) |
-| **APIs** | Object and function authorization, JWT and OAuth flows, excessive data exposure, mass assignment, and rate limiting | Postman · Burp Suite · [crAPI](https://owasp.org/www-project-crapi/) |
-| **Networks** | Host reachability, service identification, nonstandard ports, and packet-level troubleshooting | Nmap · Wireshark · Kali Linux · VMware |
-| **Android** | In InsecureShop, I reviewed exported components, permissions, and WebView certificate handling, then inspected emulator traffic | JADX · APKTool · MobSF · ADB · Android Studio |
-| **AWS** | IAM role assumptions, EC2 visibility, S3 access, VPC boundaries, and EBS snapshot sharing | AWS CLI · JMESPath · [IAM lab notes](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) |
-
-## Projects
-
-### [PhishShield ↗](https://github.com/arunchavan143/phishshield)
-**Phishing triage · Python**  
-Why did a URL get flagged? The console brings together redirects, DNS observations, and reputation checks. An analyst can see which signals contributed to the score and which sources were unavailable.
-
-### [ThreatIntelWorkbench ↗](https://github.com/arunchavan143/ThreatIntelWorkbench)
-**Threat intelligence · Node.js · PostgreSQL · Docker**  
-An investigation workspace for IPs, domains, and file hashes. It brings feeds such as VirusTotal, AbuseIPDB, and OTX into one view and connects observations to MITRE ATT&CK.
-
-### [AIRecon ↗](https://github.com/arunchavan143/AIRecon)
-**Asset discovery · FastAPI · React · PostgreSQL · In development**  
-A dashboard for reviewing discovered hosts and services. The backend saves observations so I can revisit what the tools found after a run.
-
-### [Cloud Pentesting Journey ↗](https://github.com/arunchavan143/cloud-pentesting-journey)
-**AWS · Practical lab notebook**  
-I document which identity made a request, what its policy allowed, and what the service returned. Start with the [IAM practical](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) or explore the [EC2 and JMESPath examples](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/04-ec2-enumeration-part-1.md).
-
-<details>
-<summary><strong>More security projects</strong></summary>
-
-- **NeuralBreak** — LLM security evaluation with Python, Streamlit, Garak, and Ollama.
-- **VAPT Workbench** — Scope, finding triage, CVSS scoring, reporting, and retest tracking.
-- **Cloud Recon Extension** — A browser extension for identifying cloud storage references during page review.
-- **VAPT Command Center** — A testing reference organized by assessment phase.
+**Other practice platforms** · [PortSwigger Academy](https://portswigger.net/web-security) · [Hack The Box](https://www.hackthebox.com/) · [Pwned Labs](https://pwnedlabs.io/)
 
 </details>
 
-## SOC lab
+## Experience
 
-**Windows endpoint → event collection → investigation**
-
-I forward Windows logs to Splunk using Universal Forwarder and collect endpoint events through a Wazuh agent. For one failed-logon investigation, I filtered Security Event ID **4625** and grouped events by source address to identify repeated attempts. For process investigations, I use Sysmon process creation, network connection, and DNS events to connect an executable to activity on the host.
-
-**Investigation toolkit** · Splunk SPL · Wazuh · Microsoft Sentinel and KQL fundamentals · Sysmon · Wireshark · IOC enrichment · MITRE ATT&CK
-
-## Background
-
-**B.Tech in Cybersecurity** · Ajeenkya D Y Patil University, Pune  
-**VAPT internship** · ASDN Cybernetics · Validated 12+ findings across three client applications during a 45-day internship.  
-**Networking internship** · AICTE EduSkills × Zscaler · Ten weeks, graded Outstanding.  
-**Responsible disclosure** · Reported a publicly listable Alibaba Cloud OSS bucket through Bugcrowd.  
-**Training and credentials** · CTIGA · CCEP · Oracle Cloud Infrastructure Foundations Associate · Cisco Junior Cybersecurity Analyst Career Path · Wallarm API Security course · Microsoft Sentinel learning path · SOC L1 and L2 coursework on Udemy
+- **VAPT intern · ASDN Cybernetics** — Validated 12+ findings across three client applications during a 45-day web and API security internship.
+- **Networking virtual intern · AICTE EduSkills × Zscaler** — Completed the ten-week internship with an Outstanding grade.
+- **Responsible disclosure · Bugcrowd** — Reported a publicly listable Alibaba Cloud OSS bucket.
+- **B.Tech in Cybersecurity** · Ajeenkya D Y Patil University, Pune.
 
 <details>
-<summary><strong>Engineering, data analytics, and IT support</strong></summary>
+<summary><strong>Training, additional builds, and supporting skills</strong></summary>
 
-- **Development and automation** — Python, Bash, JavaScript, Node.js, Git, Docker, Linux, and WSL2.
-- **Analytics** — SQL joins and window functions, Excel cleanup, Python analysis, and Power BI. My retail dashboard tracks revenue, profit, and margin across products and regions.
-- **IT support** — Active Directory, Group Policy, Microsoft 365, DNS, DHCP, endpoint troubleshooting, and ticket documentation.
+**Training and credentials** · CTIGA, CCEP, Oracle Cloud Infrastructure Foundations Associate, Cisco Junior Cybersecurity Analyst Career Path, Wallarm API Security, Microsoft Sentinel learning path, and SOC L1/L2 coursework on Udemy.
+
+**Other security projects** · NeuralBreak for local LLM security evaluation, VAPT Workbench for finding and retest tracking, Cloud Recon Extension for identifying cloud storage references, and VAPT Command Center for lab reference.
+
+**Engineering and analytics** · Python, Bash, JavaScript, Git, Docker, Linux, and WSL2. My retail analytics project uses SQL, Excel, Python, and Power BI to track revenue, profit, and margin.
+
+**IT support** · Active Directory, Group Policy, Microsoft 365, DNS, DHCP, endpoint troubleshooting, and ticket documentation.
 
 </details>
-
-**On my workbench** · Writing up DVWA and crAPI assessments, studying AWS IAM and networking, and expanding my Android runtime analysis skills.
