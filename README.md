@@ -1,212 +1,91 @@
-<div align="center">
+[![Arun Chavan — Penetration testing and security operations, Pune, India](./assets/arun-security-header.svg)](https://arunchavan-portfolio.netlify.app/)
 
-```
-██████╗  ██████╗  ██████╗ ████████╗   ██╗  ██╗ █████╗  ██████╗██╗  ██╗███████╗██████╗ ███████╗
-██╔══██╗██╔═══██╗██╔═══██╗╚══██╔══╝   ██║  ██║██╔══██╗██╔════╝██║ ██╔╝██╔════╝██╔══██╗██╔════╝
-██████╔╝██║   ██║██║   ██║   ██║      ███████║███████║██║     █████╔╝ █████╗  ██████╔╝███████╗
-██╔══██╗██║   ██║██║   ██║   ██║      ██╔══██║██╔══██║██║     ██╔═██╗ ██╔══╝  ██╔══██╗╚════██║
-██║  ██║╚██████╔╝╚██████╔╝   ██║      ██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██║  ██║███████║
-╚═╝  ╚═╝ ╚═════╝  ╚═════╝    ╚═╝      ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝
-```
+**[View my portfolio ↗](https://arunchavan-portfolio.netlify.app/)**　·　[LinkedIn](https://www.linkedin.com/in/arun-chavan-4a3356362/)　·　[TryHackMe](https://tryhackme.com/p/arunchavan077)　·　[Email](mailto:arun.chavan0777@gmail.com)　·　[All repositories](https://github.com/arunchavan143?tab=repositories)
 
-<img src="https://readme-typing-svg.herokuapp.com?font=VT323&size=24&duration=2500&pause=800&color=00FF41&center=true&vCenter=true&width=800&lines=root%40arun%3A~%24+whoami;%5B+SOC+Analyst+%26+Threat+Hunter+%5D;%5B+Web+%26+API+Pentester+%5D;%5B+Python+Security+Automation+%5D;%5B+OWASP+Top+10+%7C+API+Top+10+%5D;%5B+Breaking+Things+to+Secure+Them+%5D" />
+I’m **Arun**, a cybersecurity graduate based in Pune. I test how web applications and APIs handle identity, permissions, and business rules. On the SOC side, I investigate Windows telemetry and build tools that show analysts the evidence behind a suspicious URL or indicator.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-00FF41?style=for-the-badge&logo=netlify&logoColor=black)](https://arunchavan-portfolio.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arun-chavan-4a3356362/)
-[![TryHackMe](https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/arunchavan077)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:arun.chavan0777@gmail.com)
+**Open to** junior penetration tester, VAPT analyst, and SOC L1 roles or internships · Pune, Hyderabad, Bengaluru, or remote.
 
-</div>
+[CTF field notes](#ctf-field-notes)　/　[Penetration testing](#penetration-testing)　/　[Projects](#projects)　/　[SOC lab](#soc-lab)　/　[Background](#background)
 
----
+## CTF field notes
 
-## `$ cat about.txt`
+**[My TryHackMe profile ↗](https://tryhackme.com/p/arunchavan077)** · Recorded milestone: 24 rooms, Level 6, top 15%.
 
-```bash
-root@arun:~$ cat about.txt
-┌──────────────────────────────────────────────────────────┐
-│  NAME    : Arun Chavan                                   │
-│  BASE    : Pune, India                                   │
-│  EDU     : B.Tech CSE (Cybersecurity), ADYPU, 2026       │
-│  TARGET  : SOC Analyst L1 | VAPT / Pentesting (entry)    │
-│  FOCUS   : Threat Hunting • Web/API Pentesting • Recon   │
-│  STATUS  : [ OPEN TO ENTRY-LEVEL ROLES ]                 │
-└──────────────────────────────────────────────────────────┘
-```
+**Linux and network enumeration**  
+Across my lab sessions, I encountered a filtered SSH port, a working web service, and an FTP session that connected but stalled when listing files. The interesting part was separating three observations that initially looked like one connectivity issue.
 
-I just graduated and I'm looking for my first role in a SOC or a VAPT team. I learn mostly by building tools and breaking practice targets, and I do bug bounty on the side.
+| What I saw | What I took away |
+| --- | --- |
+| SSH on port 22 timed out. I later identified OpenSSH on port 2222. | A timeout describes one port from one vantage point. It leaves the rest of the host an open question. |
+| FTP accepted an anonymous login, then the directory listing hung. | Login and file listing use separate connections. A successful control connection tells me only part of the story. |
 
-Portfolio: https://arunchavan-portfolio.netlify.app/
+**Where I practice** · [TryHackMe CTFs](https://tryhackme.com/) · [Hack The Box](https://www.hackthebox.com/) · [PortSwigger Web Security Academy](https://portswigger.net/web-security) · [Pwned Labs](https://pwnedlabs.io/)
 
----
+## Penetration testing
 
-## `$ cat experience.log`
+My web and API internship at **ASDN Cybernetics** involved manual testing for access-control failures, authentication flaws, injection, and misconfiguration. In my own assessments, I record the intended behavior, what I observed, the impact, and how to verify a fix.
 
-| What | Details |
-|---|---|
-| VAPT Intern, ASDN Cybernetics | 45 days, validated 12+ findings across 3 client apps |
-| Zscaler Networking Virtual Internship | 10 weeks via AICTE EduSkills, graded Outstanding |
-| Bug bounty | Reported an exposed, publicly listable Alibaba Cloud OSS bucket through Bugcrowd responsible disclosure |
-| TryHackMe | Top 15%, Level 6, 24 rooms |
+| Surface | What I investigate | Tools and labs |
+| --- | --- | --- |
+| **Web applications** | Login and reset flows, sessions, access control, XSS, SQL injection, SSRF, file handling, and business logic | Burp Suite · [DVWA](https://github.com/digininja/DVWA) · [Juice Shop](https://owasp.org/www-project-juice-shop/) |
+| **APIs** | Object and function authorization, JWT and OAuth flows, excessive data exposure, mass assignment, and rate limiting | Postman · Burp Suite · [crAPI](https://owasp.org/www-project-crapi/) |
+| **Networks** | Host reachability, service identification, nonstandard ports, and packet-level troubleshooting | Nmap · Wireshark · Kali Linux · VMware |
+| **Android** | In InsecureShop, I reviewed exported components, permissions, and WebView certificate handling, then inspected emulator traffic | JADX · APKTool · MobSF · ADB · Android Studio |
+| **AWS** | IAM role assumptions, EC2 visibility, S3 access, VPC boundaries, and EBS snapshot sharing | AWS CLI · JMESPath · [IAM lab notes](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) |
 
----
+## Projects
 
-## `$ cat certs.txt`
+### [PhishShield ↗](https://github.com/arunchavan143/phishshield)
+**Phishing triage · Python**  
+Why did a URL get flagged? The console brings together redirects, DNS observations, and reputation checks. An analyst can see which signals contributed to the score and which sources were unavailable.
 
-- CTIGA
-- Oracle Cloud Infrastructure Foundations Associate
-- Cisco Junior Cybersecurity Analyst Career Path
-- Wallarm API Security course
-- Microsoft Sentinel learning path (analytics rules, data connectors)
+### [ThreatIntelWorkbench ↗](https://github.com/arunchavan143/ThreatIntelWorkbench)
+**Threat intelligence · Node.js · PostgreSQL · Docker**  
+An investigation workspace for IPs, domains, and file hashes. It brings feeds such as VirusTotal, AbuseIPDB, and OTX into one view and connects observations to MITRE ATT&CK.
 
----
+### [AIRecon ↗](https://github.com/arunchavan143/AIRecon)
+**Asset discovery · FastAPI · React · PostgreSQL · In development**  
+A dashboard for reviewing discovered hosts and services. The backend saves observations so I can revisit what the tools found after a run.
 
-## `$ cat /var/log/soc/skills.log`
+### [Cloud Pentesting Journey ↗](https://github.com/arunchavan143/cloud-pentesting-journey)
+**AWS · Practical lab notebook**  
+I document which identity made a request, what its policy allowed, and what the service returned. Start with the [IAM practical](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/03-iam-practical.md) or explore the [EC2 and JMESPath examples](https://github.com/arunchavan143/cloud-pentesting-journey/blob/main/episodes/04-ec2-enumeration-part-1.md).
 
-```diff
-+ [ACTIVE]   SOC Alert Triage & Incident Investigation
-+ [ACTIVE]   Threat Hunting & IOC Correlation
-+ [ACTIVE]   Phishing Email Analysis
-+ [ACTIVE]   Log Analysis & SIEM Correlation (Microsoft Sentinel)
-+ [ACTIVE]   Network Traffic Analysis & PCAP
-+ [ACTIVE]   Web Application Pentesting
-+ [ACTIVE]   API Security Testing (JWT, OAuth, IDOR, BOLA)
-+ [ACTIVE]   Recon Automation for Bug Bounty
-+ [ACTIVE]   Python & Node.js Security Tooling
-+ [LEARNING] Cloud Security (AWS)
-+ [LEARNING] Active Directory
-+ [LEARNING] Advanced Red Team Operations
-```
+<details>
+<summary><strong>More builds · AI security, VAPT workflows, and apps</strong></summary>
 
----
+- **NeuralBreak** — LLM security evaluation with Python, Streamlit, Garak, and Ollama.
+- **VAPT Workbench** — Scope, finding triage, CVSS scoring, reporting, and retest tracking.
+- **Cloud Recon Extension** — A browser extension for identifying cloud storage references during page review.
+- **VAPT Command Center** — A testing reference organized by assessment phase.
+- [Cyber Career Agent](https://github.com/arunchavan143/ai-agent) · [Personal Ops Dashboard](https://github.com/arunchavan143/astro_note_tool) · [Teaching Portal](https://github.com/arunchavan143/teaching-portal)
 
-## `$ ls /opt/tools/`
+</details>
 
-### Pentesting & Recon
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-FF6300?style=for-the-badge&logo=burpsuite&logoColor=white)
-![Nmap](https://img.shields.io/badge/Nmap-00457C?style=for-the-badge&logo=gnu-bash&logoColor=white)
-![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
-![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![OWASP](https://img.shields.io/badge/OWASP-000000?style=for-the-badge&logo=owasp&logoColor=white)
+## SOC lab
 
-Also: subfinder, httpx, katana, nuclei, naabu, ffuf, nikto, testssl
+**Windows endpoint → event collection → investigation**
 
-### Languages & Stack
-![Python](https://img.shields.io/badge/Python-00FF41?style=for-the-badge&logo=python&logoColor=black)
-![Bash](https://img.shields.io/badge/Bash-1a1a1a?style=for-the-badge&logo=gnu-bash&logoColor=00FF41)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
+I forward Windows logs to Splunk using Universal Forwarder and collect endpoint events through a Wazuh agent. For one failed-logon investigation, I filtered Security Event ID **4625** and grouped events by source address to identify repeated attempts. For process investigations, I use Sysmon process creation, network connection, and DNS events to connect an executable to activity on the host.
 
-### Platforms
-![Kali](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
+**Investigation toolkit** · Splunk SPL · Wazuh · Microsoft Sentinel and KQL fundamentals · Sysmon · Wireshark · IOC enrichment · MITRE ATT&CK
 
----
+## Background
 
-## `$ ls /projects/`
+**B.Tech in Cybersecurity** · Ajeenkya D Y Patil University, Pune  
+**VAPT internship** · ASDN Cybernetics · Validated 12+ findings across three client applications during a 45-day internship.  
+**Networking internship** · AICTE EduSkills × Zscaler · Ten weeks, graded Outstanding.  
+**Responsible disclosure** · Reported a publicly listable Alibaba Cloud OSS bucket through Bugcrowd.  
+**Training and credentials** · CTIGA · CCEP · Oracle Cloud Infrastructure Foundations Associate · Cisco Junior Cybersecurity Analyst Career Path · Wallarm API Security course · Microsoft Sentinel learning path · SOC L1 and L2 coursework on Udemy
 
-### [ThreatIntelWorkbench](https://github.com/arunchavan143/ThreatIntelWorkbench)
-IOC investigation console for IPs, domains and hashes. Pulls from VirusTotal, AbuseIPDB, Shodan, OTX, URLScan and MalwareBazaar, then gives a weighted risk score with MITRE ATT&CK mapping and an AI-written summary.
-`Node.js · Express · PostgreSQL · Jest (32 tests) · Docker`
+<details>
+<summary><strong>Engineering, data analytics, and IT support</strong></summary>
 
-### [PhishShield](https://github.com/arunchavan143/phishshield)
-Phishing investigation dashboard. Risk scoring, redirect chain graph, entropy analysis and domain intel for suspicious URLs.
-`Python · Streamlit · Plotly · NetworkX`
+- **Development and automation** — Python, Bash, JavaScript, Node.js, Git, Docker, Linux, and WSL2.
+- **Analytics** — SQL joins and window functions, Excel cleanup, Python analysis, and Power BI. My retail dashboard tracks revenue, profit, and margin across products and regions.
+- **IT support** — Active Directory, Group Policy, Microsoft 365, DNS, DHCP, endpoint troubleshooting, and ticket documentation.
 
-### [AIRecon](https://github.com/arunchavan143/AIRecon)
-Recon data platform for bug bounty. Runs subfinder, httpx and katana, stores everything in Postgres, and shows it in a React UI. AI triage is next.
-`FastAPI · PostgreSQL · React/Vite`
+</details>
 
-### NeuralBreak
-Red-teaming framework for LLMs. Multi-turn attack engine that targets local models through Ollama. Copyright registered with the Government of India.
-`Python · Streamlit · Garak · Ollama`
-
-### [Cyber Career Agent](https://github.com/arunchavan143/ai-agent)
-Resume analysis, mock interviews, security news and trend explainers in one app, with a fallback chain across several LLM providers.
-`FastAPI · multi-provider LLM`
-
-### Smaller stuff
-- **VAPT Workbench**: scope, triage, CVSS, reporting and retest tracking in one place
-- **Cloud Recon Extension**: browser extension that passively spots S3, GCS, Azure and Firebase exposure on pages
-- **VAPT Command Center**: phase-by-phase command reference with progress tracking and one-click copy
-- [Personal Ops Dashboard](https://github.com/arunchavan143/astro_note_tool): notes, labs and jobs tracker
-- [Teaching Portal](https://github.com/arunchavan143/teaching-portal): offline-first Flutter app for teachers
-
----
-
-## `$ cat training_grounds.txt`
-
-| Platform | Mission |
-|---|---|
-| PortSwigger Academy | Web app exploitation |
-| OWASP Juice Shop / DVWA | Hands-on VAPT practice |
-| TryHackMe | Networking and SOC fundamentals |
-| Hack The Box | Offensive security challenges |
-
----
-
-## 📊 Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=arunchavan143&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0d1117&title_color=00FF41&icon_color=00FF41&text_color=c9d1d9&border_radius=10" height="180"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=arunchavan143&theme=chartreuse-dark&hide_border=true&background=0d1117&ring=00FF41&fire=00FF41&currStreakLabel=00FF41&sideNums=00FF41&sideLabels=c9d1d9&dates=c9d1d9&border_radius=10" height="180"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arunchavan143&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0d1117&title_color=00FF41&text_color=c9d1d9&border_radius=10"/>
-</p>
-
-<p align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/arunchavan143/arunchavan143/output/github-contribution-grid-snake-dark.svg" alt="Snake animation" />
-</p>
-
----
-
-## `$ cat goals.yml`
-
-```yaml
-now:
-  - Land an entry-level SOC Analyst L1 or VAPT role
-  - Finish AIRecon (smart scans, Nuclei, AI triage)
-  - Publish PortSwigger lab writeups
-next:
-  - eJPT
-  - Cloud security (AWS) and Active Directory
-later:
-  - Specialize in web and API security
-  - Contribute to open-source security tooling
-```
-
----
-
-## `$ ping -c1 arun`
-
-<p align="center">
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-00FF41?style=for-the-badge&logo=netlify&logoColor=black)](https://arunchavan-portfolio.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arun-chavan-4a3356362/)
-[![GitHub](https://img.shields.io/badge/GitHub-00FF41?style=for-the-badge&logo=github&logoColor=black)](https://github.com/arunchavan143)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:arun.chavan0777@gmail.com)
-
-</p>
-
-<div align="center">
-
-![](https://visitcount.itsvg.in/api?id=arunchavan143&icon=5&color=6)
-
-```
-┌──────────────────────────────────────────────────┐
-│   Hack • Learn • Analyze • Exploit • Secure      │
-│         [ REPEAT UNTIL HIRED ]                   │
-└──────────────────────────────────────────────────┘
-```
-
-</div>
+**On my workbench** · Writing up DVWA and crAPI assessments, studying AWS IAM and networking, and expanding my Android runtime analysis skills.
