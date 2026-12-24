@@ -1,6 +1,6 @@
 [![Arun Chavan — Penetration testing and security operations, Pune, India](./assets/arun-security-header.svg)](https://arunchavan-portfolio.netlify.app/)
 
-<p align="center"><strong><a href="https://arunchavan-portfolio.netlify.app/">Portfolio ↗</a>　 ·　 <a href="https://tryhackme.com/p/arunchavan077">TryHackMe</a>　 ·　 <a href="https://www.linkedin.com/in/arun-chavan-4a3356362/">LinkedIn</a>　 ·　 <a href="mailto:arun.chavan0777@gmail.com">Email</a></strong></p>
+<p align="center"><strong><a href="https://arunchavan-portfolio.netlify.app/">Portfolio ↗</a>　 ·　 <a href="https://tryhackme.com/p/arunchavan077">TryHackMe</a>　 ·　 <a href="https://www.linkedin.com/in/arun-chavan-4a3356362/">LinkedIn</a>　 </strong></p>
 
 I’m a cybersecurity graduate in Pune. I test web and API access controls, investigate suspicious infrastructure, and build tools for the parts of an investigation I want to be able to explain afterward.
 
